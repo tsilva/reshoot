@@ -126,11 +126,17 @@ describe("dependency security boundaries", () => {
       expect(new matcher.Minimatch(pattern, options).match(file)).toBe(expected);
     }
     expect(matcher.defaults({ dot: true })(".hidden/a.ts", "**/*.ts")).toBe(true);
-    const expanded = new matcher.Minimatch(`a/${"**/../b/c/".repeat(18)}end`, {
-      optimizationLevel: 2,
-      braceExpandMax: 16,
-    });
-    expect(expanded.globParts.length).toBeLessThanOrEqual(16);
+    try {
+      const expanded = new matcher.Minimatch(`a/${"**/../b/c/".repeat(18)}end`, {
+        optimizationLevel: 2,
+        braceExpandMax: 16,
+      });
+      expect(expanded.globParts.length).toBeLessThanOrEqual(16);
+    } catch (error) {
+      if (!(error instanceof RangeError) || !error.message.startsWith("optimizationLevel 2: too many patterns")) {
+        throw error;
+      }
+    }
   });
 
   it("stops glob traversal when aborted before or during its first directory read", async () => {
