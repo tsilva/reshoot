@@ -52,9 +52,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-delivery.yml@c262be7b75fe4654c170eb5e13240808a70b9936
-    with:
-      sync_only: true
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@main
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
@@ -71,13 +69,12 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
-    uses: tsilva/.github/.github/workflows/vercel-prebuilt.yml@ff72a05772d5d5546fa1cdfd89054125caa484b8
+    uses: tsilva/.github/.github/workflows/production-sentry-prebuilt.yml@main
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot
       production_domains: '["reshoot.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY","NEXT_PUBLIC_GOOGLE_ANALYTICS_ID","NEXT_PUBLIC_SENTRY_DSN","SENTRY_ORG","SENTRY_PROJECT","R2_ENDPOINT"]'
-      source_maps: true
       verify_clerk_runtime: true
       promote: ${{ !inputs.stage_prebuilt }}
     secrets:
