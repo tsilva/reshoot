@@ -218,3 +218,9 @@ Infisical Production owns the Sentry upload token. The build job uses the encryp
 The GitHub Production variable `VERCEL_PUBLIC_BUILD_OVERRIDES` holds the explicitly public build values whose Vercel rows are non-readable. Update the public copies when changing those frontend settings.
 
 The prebuilt job checks the native Clerk secret binding in Vercel by metadata before compiling with the public key. Vercel supplies the secret to runtime requests.
+
+## Neon transport
+
+The server-side Neon WebSocket pool prefers hybrid `X25519MLKEM768` key
+exchange and allows `X25519` fallback. Certificate and hostname verification
+remain enabled. This preference applies to the hosted Neon database route.
