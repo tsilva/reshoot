@@ -1,5 +1,3 @@
-import { isAbsolute, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
 import { withSentryConfig } from "@sentry/nextjs/config";
 import type { NextConfig } from "next";
 import { withWorkflow } from "workflow/next";
@@ -11,29 +9,12 @@ const storageHostname = process.env.R2_ENDPOINT
   ? new URL(process.env.R2_ENDPOINT).hostname
   : null;
 
-const handoffSourceMaps = process.env.SENTRY_MAP_HANDOFF === "true";
-
-async function injectServerDebugIds({ distDir }: { distDir: string }) {
-  const cli = process.env.SENTRY_HANDOFF_CLI;
-  if (!cli || !isAbsolute(cli)) {
-    throw new Error("Missing the verified Sentry CLI for the source-map handoff.");
-  }
-  execFileSync(cli, ["sourcemaps", "inject", "."], {
-    cwd: resolve(distDir, "server"),
-    env: { HOME: process.env.RUNNER_TEMP, NODE_ENV: "production" },
-    stdio: "inherit",
-  });
-}
-
 const nextConfig: NextConfig = {
-  productionBrowserSourceMaps: handoffSourceMaps,
-  ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
   poweredByHeader: false,
   // Match Sentry's existing webpack debug-only removal in Turbopack builds.
-  compiler: {
-    ...(process.env.NODE_ENV === "production" ? { define: { __SENTRY_DEBUG__: false } } : {}),
-    ...(handoffSourceMaps ? { runAfterProductionCompile: injectServerDebugIds } : {}),
-  },
+  compiler: process.env.NODE_ENV === "production"
+    ? { define: { __SENTRY_DEBUG__: false } }
+    : undefined,
   ...(process.env.RESHOOT_DATABASE_TRANSPORT === "agent-vault"
     ? { logging: false as const, skipProxyUrlNormalize: true } : {}),
   ...(process.env.RESHOOT_DATABASE_TRANSPORT === "agent-vault" && process.env.RESHOOT_VAULT_TSCONFIG
@@ -56,9 +37,9 @@ const nextConfig: NextConfig = {
 const isHostedBuild = process.env.VERCEL === "1" && Boolean(process.env.VERCEL_DEPLOYMENT_ID);
 
 const sentryConfig = withSentryConfig(nextConfig, {
-  useRunAfterProductionCompileHook: isHostedBuild && !handoffSourceMaps ? undefined : false,
-  authToken: isHostedBuild && !handoffSourceMaps ? process.env.SENTRY_AUTH_TOKEN : undefined,
-  sourcemaps: { disable: handoffSourceMaps || !isHostedBuild || !process.env.SENTRY_AUTH_TOKEN },
+  useRunAfterProductionCompileHook: isHostedBuild ? undefined : false,
+  authToken: isHostedBuild ? process.env.SENTRY_AUTH_TOKEN : undefined,
+  sourcemaps: { disable: !isHostedBuild || !process.env.SENTRY_AUTH_TOKEN },
   // For all available options, see:
   // https://www.npmjs.com/package/@sentry/webpack-plugin#options
 
