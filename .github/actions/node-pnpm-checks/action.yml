@@ -1,0 +1,26 @@
+name: Run repository checks
+description: Run the repository-specific CI commands.
+runs:
+  using: composite
+  steps:
+  - name: Audit dependencies
+    run: pnpm audit --audit-level=moderate
+    shell: bash -e {0}
+  - name: Lint
+    run: pnpm lint
+    shell: bash -e {0}
+  - name: Type-check
+    run: pnpm typecheck
+    shell: bash -e {0}
+  - name: Test
+    run: pnpm test
+    shell: bash -e {0}
+  - name: Build
+    run: pnpm build
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/reshoot
+      R2_BUCKET_NAME: reshoot-ci
+      R2_ENDPOINT: https://r2.invalid
+      R2_ACCESS_KEY_ID: ci
+      R2_SECRET_ACCESS_KEY: ci
+    shell: bash -e {0}

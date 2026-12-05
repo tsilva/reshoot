@@ -12,36 +12,7 @@ permissions:
 jobs:
   verify:
     name: Verify dependencies and application
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: tsilva/.github/.github/actions/setup-node-pnpm@aa93a1f3e7d45cc53bdbe13d0c818c5f379c0306
-        with:
-          node-version: "24"
-
-      - name: Audit dependencies
-        run: pnpm audit --audit-level=moderate
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Type-check
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
-        env:
-          # Dummy loopback URL for build validation; never a deployed credential.
-          DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/reshoot
-          R2_BUCKET_NAME: reshoot-ci
-          R2_ENDPOINT: https://r2.invalid
-          R2_ACCESS_KEY_ID: ci
-          R2_SECRET_ACCESS_KEY: ci
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    with:
+      node-version: '24'
+      timeout-minutes: 20

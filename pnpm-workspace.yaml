@@ -25,11 +25,11 @@ overrides:
   brace-expansion@>=4: 5.0.12
   source-map-js: 1.2.2
   zod@>=4 <4.6.6: 4.6.7
-  minimatch: 11.0.8
+  minimatch: 11.0.10
   glob: 14.0.6
   '@isaacs/nonrecursive-glob-match': 1.1.0
   path-scurry: 3.0.0
-  cross-spawn: 7.1.0
+  cross-spawn: 7.1.1
   terser@>=5.0.0 <5.51.3: 5.51.3
   ws@>=8.0.0 <8.23.0: 8.23.0
 
@@ -46,4 +46,4 @@ minimumReleaseAgeExclude:
   - path-scurry
 
 patchedDependencies:
-  minimatch@11.0.8: patches/minimatch@11.0.8.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch
