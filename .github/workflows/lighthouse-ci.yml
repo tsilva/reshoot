@@ -1,8 +1,10 @@
 name: Lighthouse CI
 
 on:
-  push:
-    branches: ["main"]
+  workflow_run:
+    workflows: [Production delivery]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -13,7 +15,17 @@ concurrency:
 
 jobs:
   audit:
-    uses: tsilva/.github/.github/workflows/lighthouse-ci.yml@main
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_sha == github.sha &&
+        github.event.workflow_run.path == '.github/workflows/production-delivery.yml' &&
+        github.event.workflow_run.head_repository.id == github.repository_id))
+    permissions:
+      contents: read
+      id-token: write
+    uses: tsilva/.github/.github/workflows/protected-lighthouse-ci.yml@72dab04a0d88bcb607f51176600df5c2ca3ecf26
     with:
-      url: "https://reshoot.tsilva.eu/"
-      sample_timings: true
+      use-vercel-production-alias: true
+      sample-timings: true
