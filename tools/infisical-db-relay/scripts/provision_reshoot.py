@@ -21,7 +21,7 @@ from psycopg import sql
 DOMAIN = "https://app.infisical.com"
 API = "/api/v1/agent-vault/access-bundles"
 PREFIX = Path.home() / ".config/infisical"
-CLI = PREFIX / "cli/0.44.13/infisical"
+CLI = PREFIX / "cli/0.45.14/infisical"
 BASE = PREFIX / "database-relay/reshoot"
 BUNDLE = "local-reshoot-development"
 ENV = {
