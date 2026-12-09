@@ -28,7 +28,7 @@ Each rotation cycles through front, front-right three-quarter, right profile, ba
 
 New generation requests ask for the product to turn around its own center vertical axis while the camera and studio lights stay fixed. They explicitly lock the camera’s position, distance, elevation, focal length and framing; all standard angle presets use the same level camera elevation. For shots with a defined angle, the app appends a server-rendered, textureless generic cup image at that exact azimuth/elevation as an orientation-only cue. The selected originals remain the only authority for the user's product identity, shape, materials and photographic detail; the prompt explicitly forbids copying the cup, handle, gray material or dimensions. This is a temporary generic cue, with product-specific mesh support deferred. These are generation targets, not a guarantee of rigid 3D reconstruction. Existing saved results are unchanged.
 
-To create or replace sample artwork from an original photo, use the repository’s [$reshoot_generate-rotation-images](../.codex/skills/reshoot_generate-rotation-images/SKILL.md) skill. It generates photographic outputs from the authoritative original with textureless mesh views as orientation hints, and separately reviews source fidelity, rotation coherence and registration. After authorized deployment, it verifies every view, playback and product transition in the actual live carousel on desktop and phone against the exact READY production commit, retaining visual evidence. A fixed proxy rig proves the hints are consistent; it does not prove the final AI photographs share rigid geometry. The earlier handbag dimension drift is preserved in the historical QA record; the current bag was regenerated with the same original-plus-guide method.
+To create or replace sample artwork from an original photo, use the repository’s [$reshoot_generate-rotation-images](../.agents/skills/reshoot_generate-rotation-images/SKILL.md) skill. It generates photographic outputs from the authoritative original with textureless mesh views as orientation hints, and separately reviews source fidelity, rotation coherence and registration. After authorized deployment, it verifies every view, playback and product transition in the actual live carousel on desktop and phone against the exact READY production commit, retaining visual evidence. A fixed proxy rig proves the hints are consistent; it does not prove the final AI photographs share rigid geometry. The earlier handbag dimension drift is preserved in the historical QA record; the current bag was regenerated with the same original-plus-guide method.
 
 All 24 sample views use transparent images on the carousel’s white background. The cutouts retain the generated alpha and have no baked studio shadow.
 
@@ -74,7 +74,7 @@ pnpm db:migrate # apply forward database migrations
 
 Local builds skip Sentry source-map uploads. Runtime error reporting still uses the configured DSN.
 
-For Codex release work, use [$reshoot_build-release](../.codex/skills/reshoot_build-release/SKILL.md).
+For Codex release work, use [$reshoot_build-release](../.agents/skills/reshoot_build-release/SKILL.md).
 It follows the existing [production delivery](production-delivery.md) workflow
 and verifies the exact deployment commit and Production domain assignment.
 
