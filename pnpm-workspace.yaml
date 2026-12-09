@@ -5,12 +5,8 @@ minimumReleaseAge: 10080
 blockExoticSubdeps: true
 
 overrides:
-  "undici@>=7 <7.30.1": "7.30.1"
-  # This Next.js app never uses the Nest adapter, whose compiler downloads pull
-  # in unpatched http-cache-semantics. Keep the Next.js adapter and core intact.
-  'workflow>@workflow/nest': '-'
-  # Next's only fast-glob call uses globSync with onlyDirectories, supported by
-  # tinyglobby. Avoid the unpatched braces chain without disabling lint rules.
+  undici@>=7 <7.30.1: 7.30.1
+  workflow>@workflow/nest: '-'
   '@next/eslint-plugin-next>fast-glob': npm:tinyglobby@0.2.15
   '@esbuild-kit/core-utils>esbuild': 0.25.12
   '@workflow/core>nanoid': 5.1.16
@@ -24,18 +20,22 @@ overrides:
   undici: 7.30.1
   piscina: 4.9.4
   proxy-addr: 2.0.8
-  'brace-expansion@<2': 1.1.21
-  'brace-expansion@>=2 <3': 2.1.7
-  'brace-expansion@>=4': 5.0.12
+  brace-expansion@<2: 1.1.21
+  brace-expansion@>=2 <3: 2.1.7
+  brace-expansion@>=4: 5.0.12
   source-map-js: 1.2.2
-  'zod@>=4 <4.6.6': 4.6.7
-  minimatch: 11.0.1
-  glob: 14.0.2
-  '@isaacs/nonrecursive-glob-match': 1.0.1
+  zod@>=4 <4.6.6: 4.6.7
+  minimatch: 11.0.10
+  glob: 14.0.6
+  '@isaacs/nonrecursive-glob-match': 1.1.0
   path-scurry: 3.0.0
+  cross-spawn: 7.1.1
+  terser@>=5.0.0 <5.51.3: 5.51.3
+  ws@>=8.0.0 <8.23.0: 8.23.0
 
-# Approved security-patch exception; all other packages retain the seven-day hold.
 minimumReleaseAgeExclude:
+  # Owner-approved exact security update on 2026-12-02.
+  - cross-spawn
   - source-map-js@1.2.2
   # Approved on 2026-10-31 for GHSA-g3hv-75wg-m249 / GHSA-3g3m-2fjr-6pw4.
   # pnpm 10.17 supports name-only exclusions; exact overrides above bind them
@@ -46,4 +46,4 @@ minimumReleaseAgeExclude:
   - path-scurry
 
 patchedDependencies:
-  minimatch@11.0.1: patches/minimatch@11.0.1.patch
+  minimatch@11.0.10: patches/minimatch@11.0.10.patch

@@ -12,45 +12,7 @@ permissions:
 jobs:
   verify:
     name: Verify dependencies and application
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-
-      - name: Enable pnpm
-        run: |
-          corepack enable
-          corepack prepare pnpm@10.17.1 --activate
-
-      - name: Install frozen dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
-
-      - name: Audit dependencies
-        run: pnpm audit --audit-level=moderate
-
-      - name: Lint
-        run: pnpm lint
-
-      - name: Type-check
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
-        env:
-          # Dummy loopback URL for build validation; never a deployed credential.
-          DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/reshoot
-          R2_BUCKET_NAME: reshoot-ci
-          R2_ENDPOINT: https://r2.invalid
-          R2_ACCESS_KEY_ID: ci
-          R2_SECRET_ACCESS_KEY: ci
+    uses: tsilva/.github/.github/workflows/node-pnpm-ci.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    with:
+      node-version: '24'
+      timeout-minutes: 20

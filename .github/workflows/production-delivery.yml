@@ -20,7 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  secrets:
+  checks:
+    name: Verify the exact Production CI run
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
@@ -32,6 +33,15 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
+    permissions:
+      contents: read
+      actions: read
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@0838d117e99dd59e0b4c6cf1764ddbb949bb0415
+    with:
+      verify-caller-boundaries: false
+
+  secrets:
+    needs: checks
     name: Check committed secrets before production delivery
     uses: ./.github/workflows/secret-scanning.yml
 
@@ -52,13 +62,15 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-delivery.yml@c262be7b75fe4654c170eb5e13240808a70b9936
-    with:
-      sync_only: true
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@main
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
   publish:
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     needs: deliver
     if: >-
       github.ref == 'refs/heads/main' &&
@@ -71,15 +83,15 @@ jobs:
         github.event.workflow_run.path == '.github/workflows/ci.yml' &&
         github.event.workflow_run.repository.id == github.repository_id &&
         github.event.workflow_run.head_repository.id == github.repository_id))
-    uses: tsilva/.github/.github/workflows/vercel-prebuilt.yml@ff72a05772d5d5546fa1cdfd89054125caa484b8
+    uses: tsilva/.github/.github/workflows/production-sentry-fleet-prebuilt.yml@c1ffc9df7375af1128910a069a0d1262e138546f
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot
       production_domains: '["reshoot.tsilva.eu"]'
       public_environment: '["NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY","NEXT_PUBLIC_GOOGLE_ANALYTICS_ID","NEXT_PUBLIC_SENTRY_DSN","SENTRY_ORG","SENTRY_PROJECT","R2_ENDPOINT"]'
-      source_maps: true
       verify_clerk_runtime: true
+      inject_browser_maps: true
+      next_server_maps: true
       promote: ${{ !inputs.stage_prebuilt }}
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
