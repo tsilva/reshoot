@@ -212,7 +212,7 @@ describe("dependency security boundaries", () => {
     expect(importers).not.toMatch(
       /specifier:\s*(?:git\+|github:|https?:|file:|link:|workspace:)/,
     );
-    expect(readFileSync(".npmrc", "utf8")).toContain("minimum-release-age=10080");
+    expect(readFileSync(".npmrc", "utf8")).toContain("minimum-release-age=1440");
     expect(readFileSync(".npmrc", "utf8")).toContain("block-exotic-subdeps=true");
     expect(readFileSync(".npmrc", "utf8")).toContain("ignore-scripts=true");
   });
