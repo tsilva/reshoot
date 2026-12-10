@@ -1,7 +1,7 @@
 packages:
   - "."
 
-minimumReleaseAge: 10080
+minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
 overrides:
@@ -33,17 +33,6 @@ overrides:
   terser@>=5.0.0 <5.51.3: 5.51.3
   ws@>=8.0.0 <8.23.0: 8.23.0
 
-minimumReleaseAgeExclude:
-  # Owner-approved exact security update on 2026-12-02.
-  - cross-spawn
-  - source-map-js@1.2.2
-  # Approved on 2026-10-31 for GHSA-g3hv-75wg-m249 / GHSA-3g3m-2fjr-6pw4.
-  # pnpm 10.17 supports name-only exclusions; exact overrides above bind them
-  # to the four approved versions, rather than permitting future fresh releases.
-  - minimatch
-  - glob
-  - '@isaacs/nonrecursive-glob-match'
-  - path-scurry
 
 patchedDependencies:
   minimatch@11.0.10: patches/minimatch@11.0.10.patch

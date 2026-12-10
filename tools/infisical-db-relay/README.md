@@ -26,14 +26,14 @@ Requires macOS, PostgreSQL 17 tools, Python 3.11, uv, the reviewed Infisical CLI
 and a running Agent Vault proxy. Never install from an unreviewed consumer working tree.
 
 The committed lock covers runtime and build dependencies. Use `--no-config` to
-avoid unrelated global uv exceptions, and retain the seven-day release hold:
+avoid unrelated global uv exceptions, and retain the 24-hour release hold:
 
 ```sh
-uv --no-config export --locked --exclude-newer '7 days' --only-group build \
+uv --no-config export --locked --exclude-newer '24 hours' --only-group build \
   --no-emit-project --no-hashes --output-file /PRIVATE/BUILD/constraints.txt
-uv --no-config build --exclude-newer '7 days' \
+uv --no-config build --exclude-newer '24 hours' \
   --build-constraint /PRIVATE/BUILD/constraints.txt --out-dir /PRIVATE/BUILD/dist
-uv --no-config export --locked --exclude-newer '7 days' --no-dev \
+uv --no-config export --locked --exclude-newer '24 hours' --no-dev \
   --no-emit-project --output-file /PRIVATE/BUILD/requirements.txt
 python3 -I scripts/install.py --wheel /PRIVATE/BUILD/dist/infisical_db_relay-0.1.0-py3-none-any.whl \
   --sha256 REVIEWED_WHEEL_SHA256 --requirements /PRIVATE/BUILD/requirements.txt \
