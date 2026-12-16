@@ -26,7 +26,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-prebuilt-pipeline.yml@a160737d516e003eb882635058702e6ee89abce1
+    uses: tsilva/.github/.github/workflows/production-prebuilt-pipeline.yml@8468b0aef6c14481de3a1b9eeb54731ee19e177c
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot
