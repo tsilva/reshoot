@@ -1,5 +1,19 @@
 {
   "version": 1,
+  "productionVariableExceptions": {
+    "prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV": {
+      "CLERK_SECRET_KEY": {
+        "type": "secret",
+        "source": "Clerk integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/reshoot/blob/43e398f74200977528488344beb400e2184b84af/docs/production-delivery.md"
+      },
+      "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": {
+        "type": "config",
+        "source": "Clerk integration on Vercel",
+        "ownerApproval": "https://github.com/tsilva/reshoot/blob/43e398f74200977528488344beb400e2184b84af/docs/production-delivery.md"
+      }
+    }
+  },
   "websites": {
     "reshoot.tsilva.eu": {
       "url": "https://reshoot.tsilva.eu/",
