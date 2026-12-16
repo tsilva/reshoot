@@ -46,6 +46,13 @@ Production and Preview use separate Clerk instances and keys.
 | `CLERK_SECRET_KEY` | Native Clerk/Vercel integration | Server-only Clerk backend access |
 | `RESHOOT_PAYMENTS_MODE` | Production Infisical vault, public configuration | `stripe_test` enables sandbox checkout; all other values disable it |
 
+On 2026-12-16 the owner approved an exception for the native Clerk
+Production binding `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`. It is a public
+browser identifier. Vercel stores it as a write-only Secret and does not
+permit conversion to Config in place. The audit records its storage type.
+Keep the integration connected and the separate Preview binding intact.
+This approval does not cover other keys or environments.
+
 Clerk settings must be present at build and runtime. Production builds reject
 missing keys. Unconfigured local or Preview builds close private access while
 retaining public samples. Complete Clerk domain and certificate verification
@@ -145,11 +152,11 @@ After a rollout, verify the exact commit's READY state and domain assignment, au
 
 For rollback, retain the additive revision table and triggers while rolling application code back. Realtime setup does not alter generation records or existing holds. Older application versions resume their previous status polling; do not run both clients for the same page.
 
-A successful `CI` completion for a push to `main` triggers `.github/workflows/production-delivery.yml` through `workflow_run`. That workflow is a single call to the shared `production-prebuilt-pipeline.yml`, which runs every stage below. After secret scanning, it calls `production-runtime-sync.yml@main` in public `tsilva/.github`. That entry point calls the trusted OIDC workflow at a reviewed full commit SHA. The privileged job checks out only the shared implementation, rechecks the same latest main commit's already successful CI, and syncs its fixed Production allowlist. The separate `production-sentry-prebuilt.yml@main` entry point builds the exact commit, stages its prebuilt artifact on Vercel, verifies that deployment, then promotes it to production. Vercel's automatic Git deployments remain disabled so they cannot race synchronization.
+A successful `CI` completion for a push to `main` triggers `.github/workflows/production-delivery.yml` through `workflow_run`. That workflow is a single call to the shared `production-prebuilt-pipeline.yml`, which runs every stage below. After secret scanning, it calls `production-runtime-sync.yml` in public `tsilva/.github`. That entry point calls the trusted OIDC workflow at a reviewed full commit SHA. The privileged job checks out only the shared implementation, rechecks the same latest main commit's already successful CI, and syncs its fixed Production allowlist. The separate `production-sentry-fleet-prebuilt.yml` entry point builds the exact commit, stages its prebuilt artifact on Vercel, verifies that deployment, then promotes it to production. Vercel's automatic Git deployments remain disabled so they cannot race synchronization.
 
 Infisical remains the source of application secrets except the two native Clerk keys described above. The shared GitHub reader has Viewer access to the assigned production vaults, and the completed rollout requires its server-side OIDC policy to match the exact approved reusable workflow revision, caller repository IDs, owner ID, main branch and Production context. The trusted `apps.json` selects the source vault and destination from the immutable caller repository ID; app files and inputs cannot change that mapping. The reader itself can access all assigned vaults inside the trusted job. The Infisical reader token stays in the trusted job, which sends the allowlisted values only to their configured Production destination. The Vercel deployment credential remains in this repository's GitHub Production environment.
 
-The shared [trust contract](https://github.com/tsilva/.github/blob/main/.github/actions/production-delivery/README.md) explains how the protected `main` entry points and the immutable OIDC workflow work together. Source/destination mappings, credential handling and boundary tests are maintained centrally; no app code executes in the privileged job.
+The shared [trust contract](https://github.com/tsilva/.github/blob/main/.github/actions/production-delivery/README.md) explains how the SHA-pinned entry points and the immutable OIDC workflow work together. Source/destination mappings, credential handling and boundary tests are maintained centrally; no app code executes in the privileged job.
 
 The workflow does not run on pull requests or forks, export `.env` files, upload secret artifacts, delete secret variables, or change preview/development variables. All required source keys and destination targets are checked before writes. Failed CI or sync prevents deployment. Existing production remains live on failure.
 
