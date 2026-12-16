@@ -8,9 +8,9 @@
         "ownerApproval": "https://github.com/tsilva/reshoot/blob/43e398f74200977528488344beb400e2184b84af/docs/production-delivery.md"
       },
       "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": {
-        "type": "config",
+        "type": "secret",
         "source": "Clerk integration on Vercel",
-        "ownerApproval": "https://github.com/tsilva/reshoot/blob/43e398f74200977528488344beb400e2184b84af/docs/production-delivery.md"
+        "ownerApproval": "https://github.com/tsilva/reshoot/blob/5bd8170f62b4e526b9216ec405443e5dc8ed7270/docs/production-delivery.md"
       }
     }
   },
