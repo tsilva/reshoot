@@ -29,7 +29,6 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_R2 === "true" ? {
     deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
-    assetPrefix: "https://assets-reshoot.tsilva.eu/site-assets/next",
     env: { RESHOOT_SAMPLE_DIGESTS: readFileSync(".sample-digests.json", "utf8") },
   } : {}),
   productionBrowserSourceMaps: handoffSourceMaps,

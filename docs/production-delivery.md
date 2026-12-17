@@ -238,9 +238,12 @@ GitHub Actions uses the shared Next.js release workflow. The staging job prepare
 its tools while Production configuration synchronizes. It waits for the matching
 sync before reading public values or building. The build prepares responsive
 WebP sizes for the sample carousel and preserves the opening AVIF variants.
-The public images under `public/assets/` and Next.js scripts, CSS and fonts use
-`assets-reshoot.tsilva.eu`. Old public image paths redirect with a temporary,
-non-cacheable response. Keep customer media on the separate private storage path.
+Only the approved gallery images under `public/assets/samples/display/`,
+`example-uploads/` and `responsive/` move to `assets-reshoot.tsilva.eu` with
+a digest manifest. The CDN is public even though the app requires Vercel SSO.
+All JS, CSS, fonts, source photographs and other files remain protected.
+Old gallery paths redirect after authentication with a temporary, non-cacheable
+response. Keep customer media on the separate private storage path.
 
 The public asset publisher accepts only the pinned release identity. Before
 rotating that pin, test the publisher and preserve the previous deployment for
@@ -254,5 +257,7 @@ reuse prior evidence only for unchanged, verified objects.
 
 Keep the root private and uncacheable. Middleware chooses the anonymous
 `/public-home.html` artifact or signed-in studio for each request. There is
-no homepage purge. Verify the current release marker and asset responses on
-the canonical site after promotion.
+no homepage purge. Require the exact production alias and uncached Vercel SSO
+responses on the root, signed-out artifact and browser dependencies. Keep the
+separate protected Lighthouse audit enabled. Verify the release marker and
+asset responses in an authorized browser session after promotion.
