@@ -270,6 +270,19 @@ Cloudflare challenge. It checks the exact release paths on both production
 hosts before attesting to the hash of that run's path inventory. The signed
 gallery receipt cannot substitute for this check.
 
+### Diagnose a pending verification receipt
+
+Look up recent dispatches of `public-asset-receipt.yml` on `main` without a
+status filter. GitHub can omit a newly successful receipt from filtered
+results. Match the production run ID, attempt and digest in the title, then
+check the commit, repository, workflow and owner. The gallery manifest and
+SSO path inventory have different digests. Each matching job must finish
+successfully before the shared verifier can accept its receipt.
+
+Compare the receipt's completion time with the publisher's
+`Matched independent receipt` log entry to isolate lookup delay from the
+time spent checking files, waiting for a runner or testing SSO.
+
 ### Check protected bundles after an authenticated visit
 
 Open the signed-out artifact in a browser authorized by Vercel. Confirm that
