@@ -231,3 +231,28 @@ The prebuilt job checks the native Clerk secret binding in Vercel by metadata be
 The server-side Neon WebSocket pool prefers hybrid `X25519MLKEM768` key
 exchange and allows `X25519` fallback. Certificate and hostname verification
 remain enabled. This preference applies to the hosted Neon database route.
+
+## Immutable public files
+
+GitHub Actions uses the shared Next.js release workflow. The staging job prepares
+its tools while Production configuration synchronizes. It waits for the matching
+sync before reading public values or building. The build prepares responsive
+WebP sizes for the sample carousel and preserves the opening AVIF variants.
+The public images under `public/assets/` and Next.js scripts, CSS and fonts use
+`assets-reshoot.tsilva.eu`. Old public image paths redirect with a temporary,
+non-cacheable response. Keep customer media on the separate private storage path.
+
+The public asset publisher accepts only the pinned release identity. Before
+rotating that pin, test the publisher and preserve the previous deployment for
+rollback. Promotion requires storage verification, a matching public receipt,
+successful source map processing and a verified prebuilt deployment. The owner
+can run the pinned shared checkout's `confirm-release.mjs` with `tsilva/reshoot`,
+the run ID, attempt and full commit SHA while delivery is active. It only submits
+a receipt for the active main release after checking the public manifest and
+required bytes. Manual releases and retries use a full handoff. Routine releases
+reuse prior evidence only for unchanged, verified objects.
+
+Keep the root private and uncacheable. Middleware chooses the anonymous
+`/public-home.html` artifact or signed-in studio for each request. There is
+no homepage purge. Verify the current release marker and asset responses on
+the canonical site after promotion.

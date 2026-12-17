@@ -125,6 +125,7 @@ export function SampleCarouselClient({ sampleProducts, openingSrc, openingSrcSet
               <Image
                 key={key}
                 src={sampleAngle.image}
+                unoptimized={Boolean(sampleAngle.image.sources)}
                 sizes={SAMPLE_IMAGE_SIZES}
                 alt={`Generated ${sampleProduct.description}, ${sampleAngle.label.toLowerCase()} studio view`}
                 loading="eager"
@@ -136,9 +137,10 @@ export function SampleCarouselClient({ sampleProducts, openingSrc, openingSrcSet
                 hidden={!active}
               />
             );
-            return firstView ? (
+            return firstView || sampleAngle.image.sources ? (
               <picture key={key}>
-                <source type="image/avif" srcSet={openingSrcSet} sizes={SAMPLE_IMAGE_SIZES} />
+                {firstView && <source type="image/avif" srcSet={openingSrcSet} sizes={SAMPLE_IMAGE_SIZES} />}
+                {sampleAngle.image.sources && <source type="image/webp" srcSet={sampleAngle.image.sources} sizes={SAMPLE_IMAGE_SIZES} />}
                 {photo}
               </picture>
             ) : photo;
@@ -148,7 +150,10 @@ export function SampleCarouselClient({ sampleProducts, openingSrc, openingSrcSet
       <div className="sample-toolbar">
         <SlideshowControls playing={rotationEnabled} onPrevious={() => cycleSample(-1)} onNext={() => cycleSample(1)} onTogglePlayback={togglePlayback} />
         <button className="sample-original-preview" type="button" aria-haspopup="dialog" aria-controls="sample-original-modal" title="View illustrative original photo" onClick={() => setOriginalOpen(true)}>
-          <Image src={product.upload} alt="" width={44} height={44} sizes="(hover: hover) 120px, 44px" loading="eager" fetchPriority="low" />
+          <picture>
+            {product.upload.sources && <source type="image/webp" srcSet={product.upload.sources} sizes="(hover: hover) 120px, 44px" />}
+            <Image src={product.upload} unoptimized={Boolean(product.upload.sources)} alt="" width={44} height={44} sizes="(hover: hover) 120px, 44px" loading="eager" fetchPriority="low" />
+          </picture>
           <span>Show original</span>
         </button>
       </div>
@@ -156,7 +161,10 @@ export function SampleCarouselClient({ sampleProducts, openingSrc, openingSrcSet
         <Dialog labelledBy="sample-original-title" onClose={() => setOriginalOpen(false)}>
           <section className="sample-original-modal" id="sample-original-modal">
             <span id="sample-original-title" className="sr-only">Original photo: {product.label}</span>
-            <Image src={product.upload} alt={`Illustrative original: ${product.description} with a cluttered household background`} sizes="(max-width: 1008px) 100vw, 960px" loading="eager" />
+            <picture>
+              {product.upload.sources && <source type="image/webp" srcSet={product.upload.sources} sizes="(max-width: 1008px) 100vw, 960px" />}
+              <Image src={product.upload} unoptimized={Boolean(product.upload.sources)} alt={`Illustrative original: ${product.description} with a cluttered household background`} sizes="(max-width: 1008px) 100vw, 960px" loading="eager" />
+            </picture>
             <button type="button" className="sample-original-close" aria-label="Close original photo" data-autofocus onClick={() => setOriginalOpen(false)}><X size={22} aria-hidden="true" /></button>
           </section>
         </Dialog>

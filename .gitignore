@@ -27,3 +27,6 @@ __pycache__/
 
 # Private working reports and QA evidence
 /.internal/
+
+/public/assets/samples/responsive/
+/.sample-digests.json

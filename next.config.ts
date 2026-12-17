@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { isAbsolute, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { withSentryConfig } from "@sentry/nextjs/config";
@@ -26,6 +27,11 @@ async function injectServerDebugIds({ distDir }: { distDir: string }) {
 }
 
 const nextConfig: NextConfig = {
+  ...(process.env.NEXT_R2 === "true" ? {
+    deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
+    assetPrefix: "https://assets-reshoot.tsilva.eu/site-assets/next",
+    env: { RESHOOT_SAMPLE_DIGESTS: readFileSync(".sample-digests.json", "utf8") },
+  } : {}),
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
   poweredByHeader: false,
