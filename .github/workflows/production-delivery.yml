@@ -70,7 +70,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@a160737d516e003eb882635058702e6ee89abce1
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@e090759682ba9bd03726f6b0452c2eb9b93c53c2
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
