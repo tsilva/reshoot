@@ -18,7 +18,7 @@ jobs:
   # Private personal repositories cannot use the dependency graph comparison API.
   # Scan every tracked lockfile and fail both checks if the scan cannot complete.
   review-dependencies:
-    uses: tsilva/.github/.github/workflows/locked-dependency-review.yml@d707289f70a531b080a3926afd7ffe6242a2eb38
+    uses: tsilva/.github/.github/workflows/locked-dependency-review.yml@e394f45adfb03648a43c706c231dec4c414dbe79
 
   dependency-review:
     name: Dependency review / Review dependency changes
