@@ -269,3 +269,18 @@ protected deployment, the owner verifier remains available for an explicit
 Cloudflare challenge. It checks the exact release paths on both production
 hosts before attesting to the hash of that run's path inventory. The signed
 gallery receipt cannot substitute for this check.
+
+### Check protected bundles after an authenticated visit
+
+Open the signed-out artifact in a browser authorized by Vercel. Confirm that
+the scripts, stylesheets and fonts use the application origin and the current
+release identifier. Request those exact URLs again without cookies or a
+protection bypass, on both the canonical host and the production alias. Disable
+redirect following. Require a 302 to Vercel SSO with `no-store` and no cache
+hit. Vercel can consume `?dpl=` when constructing its return URL. The HTTPS
+origin and path must still match, and any retained query must match exactly.
+
+An anonymous 200 after a warm visit is a protection failure. Stop the rollout,
+restore the application's no-store policy and invalidate only the affected
+application hostname with authorization. Repeat the warm visit and anonymous
+checks. Keep the separately hosted public gallery cached.
