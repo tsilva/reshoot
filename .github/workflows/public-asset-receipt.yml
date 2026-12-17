@@ -10,6 +10,9 @@ on:
       attempt:
         required: true
         type: string
+      protection:
+        type: boolean
+        default: false
       manifest:
         required: true
         type: string
@@ -27,6 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_ATTEMPT: ${{ inputs.attempt }}
+          PROTECTION: ${{ inputs.protection }}
           RELEASE: ${{ inputs.run_id }}
           DIGEST: ${{ inputs.manifest }}
         run: |
@@ -41,13 +45,21 @@ jobs:
               and .status == "in_progress"
               and .path == ".github/workflows/production-delivery.yml") | .run_attempt')
           [[ "$EXPECTED_ATTEMPT" =~ ^[1-9][0-9]*$ && "$attempt" == "$EXPECTED_ATTEMPT" ]] || exit 1
-          gh api "$api/attempts/$attempt/jobs?per_page=100" | jq -e --arg sha "$GITHUB_SHA" --argjson attempt "$attempt" --argjson run "$RELEASE" '
+          if [[ "$PROTECTION" == true ]]; then
+            job="publish / promote"
+            step="Require anonymous SSO denial on the promoted Reshoot deployment"
+            name="sso-v1-$RELEASE-$attempt-$DIGEST"
+          else
+            job="publish / assets"
+            step="Publish and verify immutable storage"
+            name="public-assets-$RELEASE-$attempt-$DIGEST"
+          fi
+          gh api "$api/attempts/$attempt/jobs?per_page=100" | jq -e --arg sha "$GITHUB_SHA" --argjson attempt "$attempt" --argjson run "$RELEASE" --arg job "$job" --arg step "$step" --argjson protected "$PROTECTION" '
             .total_count == (.jobs|length) and
-            ([.jobs[] | select(.name == "publish / assets" and .head_sha == $sha and .run_id == $run and
+            ([.jobs[] | select(.name == $job and .head_sha == $sha and .run_id == $run and
               .run_attempt == $attempt and .status == "in_progress") |
-              .steps[] | select(.name == "Publish and verify immutable storage" and
-              .status == "completed" and .conclusion == "success")] | length == 1)'
-          name="public-assets-$RELEASE-$attempt-$DIGEST"
+              .steps[] | select(.name == $step and
+                (if $protected then .status == "in_progress" else .conclusion == "success" and .status == "completed" end))] | length == 1)'
           gh api "$api/artifacts?per_page=100" | jq -e --arg name "$name" '
             .total_count == (.artifacts|length) and
             ([.artifacts[] | select(.expired == false and .name == $name)] | length == 1)'

@@ -261,3 +261,11 @@ no homepage purge. Require the exact production alias and uncached Vercel SSO
 responses on the root, signed-out artifact and browser dependencies. Keep the
 separate protected Lighthouse audit enabled. Verify the release marker and
 asset responses in an authorized browser session after promotion.
+
+The protected application sends `Cloudflare-CDN-Cache-Control: no-store` and
+`CDN-Cache-Control: no-store` for every path, including Next.js static files.
+Only the separate gallery hostname is eligible for shared caching. After a
+protected deployment, the owner verifier remains available for an explicit
+Cloudflare challenge. It checks the exact release paths on both production
+hosts before attesting to the hash of that run's path inventory. The signed
+gallery receipt cannot substitute for this check.
