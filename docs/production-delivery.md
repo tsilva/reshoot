@@ -284,3 +284,11 @@ An anonymous 200 after a warm visit is a protection failure. Stop the rollout,
 restore the application's no-store policy and invalidate only the affected
 application hostname with authorization. Repeat the warm visit and anonymous
 checks. Keep the separately hosted public gallery cached.
+
+### Read hosted verification results
+
+For a routine release, compare the public check count with the changed gallery
+files. The manifest is always read, even when every image is reused. A full
+check reads every image again. For both modes, check the protected URL step
+inside the promotion job on the same attempt. An alias update alone does
+not prove that anonymous visitors still receive the sign-in redirect.
