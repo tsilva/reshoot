@@ -31,3 +31,11 @@ it("requires the registered protected delivery workflow without a workstation re
   expect(workflow).not.toMatch(/purge-homepage: true|cache-contract: true/);
   expect(existsSync(".github/workflows/public-asset-receipt.yml")).toBe(false);
 });
+
+it("limits incremental gallery verification to the first automatic delivery attempt", () => {
+  const workflow = readFileSync(".github/workflows/production-delivery.yml", "utf8");
+  const conditions = workflow.split("\n").map(line => line.trim()).filter(line => line.startsWith("full-handoff:"));
+  expect(conditions).toEqual([
+    "full-handoff: ${{ github.event_name != 'workflow_run' || github.run_attempt != 1 }}",
+  ]);
+});
