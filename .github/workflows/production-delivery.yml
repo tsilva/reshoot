@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/production-ci-check.yml@093024d98b68809df89e8870fd365fd3d5ddc4d3
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     with:
       verify-caller-boundaries: false
 
@@ -70,7 +70,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@a160737d516e003eb882635058702e6ee89abce1
+    uses: tsilva/.github/.github/workflows/production-runtime-sync.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     secrets:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
 
@@ -92,7 +92,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/next-release.yml@f1e8a12df2d794978cba945da202128d858d5f94
+    uses: tsilva/.github/.github/workflows/next-release.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot
