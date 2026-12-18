@@ -92,7 +92,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/next-release.yml@093024d98b68809df89e8870fd365fd3d5ddc4d3
+    uses: tsilva/.github/.github/workflows/next-release.yml@f1e8a12df2d794978cba945da202128d858d5f94
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 it("keeps authenticated responses out of shared caches, including static bundles", () => {
   const config = JSON.parse(readFileSync("vercel.json", "utf8"));
@@ -24,14 +24,10 @@ it("rejects shared-cache overrides on the protected application host", () => {
   }
 });
 
-it("binds the shared receipt title to the release, attempt and proof digest", () => {
-  const workflow = readFileSync(".github/workflows/public-asset-receipt.yml", "utf8");
-  const title = workflow.match(/^run-name:\s*(.+)$/m)?.[1];
-  const inputs = new Map([
-    ["run_id", "1234"],
-    ["attempt", "2"],
-    ["manifest", "a".repeat(64)],
-  ]);
-  const rendered = title?.replace(/\$\{\{\s*inputs\.(\w+)\s*\}\}/g, (_, key) => inputs.get(key) ?? "");
-  expect(rendered).toBe(`R2 1234-2 ${"a".repeat(64)}`);
+it("requires the registered protected delivery workflow without a workstation receipt", () => {
+  const workflow = readFileSync(".github/workflows/production-delivery.yml", "utf8");
+  expect(workflow).toMatch(/uses: tsilva\/\.github\/\.github\/workflows\/next-release\.yml@[a-f0-9]{40}\s/);
+  expect(workflow).toContain("project_name: reshoot");
+  expect(workflow).not.toMatch(/purge-homepage: true|cache-contract: true/);
+  expect(existsSync(".github/workflows/public-asset-receipt.yml")).toBe(false);
 });

@@ -248,11 +248,10 @@ response. Keep customer media on the separate private storage path.
 The public asset publisher accepts only the pinned release identity. Before
 rotating that pin, test the publisher and preserve the previous deployment for
 rollback. Promotion requires storage verification, a matching public receipt,
-successful source map processing and a verified prebuilt deployment. The owner
-can run the pinned shared checkout's `confirm-release.mjs` with `tsilva/reshoot`,
-the run ID, attempt and full commit SHA while delivery is active. It only submits
-a receipt for the active main release after checking the public manifest and
-required bytes. Manual releases and retries use a full handoff. Routine releases
+successful source map processing and a verified prebuilt deployment. The hosted
+publisher checks sample bytes and headers after verified storage. A challenged
+request still requires an independent hosted response for the same URL.
+Manual releases and retries use a full handoff. Routine releases
 reuse prior evidence only for unchanged, verified objects.
 
 Keep the root private and uncacheable. Middleware chooses the anonymous
@@ -264,24 +263,12 @@ asset responses in an authorized browser session after promotion.
 
 The protected application sends `Cloudflare-CDN-Cache-Control: no-store` and
 `CDN-Cache-Control: no-store` for every path, including Next.js static files.
-Only the separate gallery hostname is eligible for shared caching. After a
-protected deployment, the owner verifier remains available for an explicit
-Cloudflare challenge. It checks the exact release paths on both production
-hosts before attesting to the hash of that run's path inventory. The signed
-gallery receipt cannot substitute for this check.
-
-### Diagnose a pending verification receipt
-
-Look up recent dispatches of `public-asset-receipt.yml` on `main` without a
-status filter. GitHub can omit a newly successful receipt from filtered
-results. Match the production run ID, attempt and digest in the title, then
-check the commit, repository, workflow and owner. The gallery manifest and
-SSO path inventory have different digests. Each matching job must finish
-successfully before the shared verifier can accept its receipt.
-
-Compare the receipt's completion time with the publisher's
-`Matched independent receipt` log entry to isolate lookup delay from the
-time spent checking files, waiting for a runner or testing SSO.
+Only the separate gallery hostname is eligible for shared caching. After
+promotion, require an uncached SSO redirect for each protected path on both
+hosts. A Cloudflare challenge on the canonical hostname can trigger an
+independent hosted check of that URL. Missing, stale, cached or public
+responses fail verification. No operator dispatch can substitute for either
+the gallery checks or SSO verification.
 
 ### Check protected bundles after an authenticated visit
 
