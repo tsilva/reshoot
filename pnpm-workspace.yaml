@@ -4,6 +4,12 @@ packages:
 minimumReleaseAge: 1440
 blockExoticSubdeps: true
 
+# Keep each consumer's own xdg-app-paths version. The extra hidden hoist
+# points to the CLI-only copy omitted from Vercel's traced functions.
+hoistPattern:
+  - "*"
+  - "!xdg-app-paths"
+
 overrides:
   semver@7.7.4: 7.8.6
   undici@>=7 <7.30.1: 7.30.1
