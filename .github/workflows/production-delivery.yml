@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: tsilva/.github/.github/workflows/production-ci-check.yml@093024d98b68809df89e8870fd365fd3d5ddc4d3
+    uses: tsilva/.github/.github/workflows/production-ci-check.yml@f2c782e1a8c4291933a5a989c83bb5a3f23b23cc
     with:
       verify-caller-boundaries: false
 
@@ -48,7 +48,7 @@ jobs:
     name: Check committed secrets before production delivery
     permissions:
       contents: read
-    uses: tsilva/.github/.github/workflows/secret-scanning.yml@3b2ee9c0021fe0c947d4c78bfaf6ab15bfd7ddaf
+    uses: tsilva/.github/.github/workflows/secret-scanning.yml@f2c782e1a8c4291933a5a989c83bb5a3f23b23cc
     with:
       reviewed_fixtures: true
 
