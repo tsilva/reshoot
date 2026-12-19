@@ -7,6 +7,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tsilva/reshoot/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/reshoot/ci.yml?branch=main&amp;label=CI" alt="CI workflow status on main" /></a>
+  <a href="https://github.com/tsilva/reshoot/actions/workflows/production-delivery.yml?query=branch%3Amain"><img src="https://img.shields.io/github/actions/workflow/status/tsilva/reshoot/production-delivery.yml?branch=main&amp;label=Deploy" alt="Production delivery workflow status on main" /></a>
+  <a href="https://github.com/tsilva/reshoot/blob/main/package.json"><img src="https://img.shields.io/badge/Node.js-%E2%89%A524-blue" alt="Node.js ≥24" /></a>
+  <a href="https://github.com/tsilva/reshoot/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT license" /></a>
+</p>
+
+<p align="center">
   <img src="./public/brand/web-seo/og-image-1200x630-ctr.png" alt="Reshoot turns one product photo into a consistent set of studio angles" width="640" />
 </p>
 
