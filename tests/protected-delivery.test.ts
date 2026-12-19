@@ -26,7 +26,8 @@ it("rejects shared-cache overrides on the protected application host", () => {
 
 it("requires the registered protected delivery workflow without a workstation receipt", () => {
   const workflow = readFileSync(".github/workflows/production-delivery.yml", "utf8");
-  expect(workflow).toMatch(/uses: tsilva\/\.github\/\.github\/workflows\/next-release\.yml@[a-f0-9]{40}\s/);
+  expect(workflow).toMatch(/uses: tsilva\/\.github\/\.github\/workflows\/broker-next\.yml@[a-f0-9]{40}\s/);
+  expect(workflow).not.toMatch(/VERCEL_TOKEN|secrets:\s*inherit/);
   expect(workflow).toContain("project_name: reshoot");
   expect(workflow).not.toMatch(/purge-homepage: true|cache-contract: true/);
   expect(existsSync(".github/workflows/public-asset-receipt.yml")).toBe(false);
