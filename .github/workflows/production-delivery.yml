@@ -70,7 +70,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@e4602314e50144aa74dfd97e0cf697e293e9dc1d
+    uses: tsilva/.github/.github/workflows/vercel-fleet.yml@3d8f5251ebf28b17ece9c95f79af050ef7961c58
     with:
       operation: sync
 
@@ -92,7 +92,7 @@ jobs:
       contents: read
       actions: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/broker-next.yml@e4602314e50144aa74dfd97e0cf697e293e9dc1d
+    uses: tsilva/.github/.github/workflows/broker-next.yml@3d8f5251ebf28b17ece9c95f79af050ef7961c58
     with:
       project_id: prj_L1D4dlxsUv8zZORHmxEmDZnE3lCV
       project_name: reshoot

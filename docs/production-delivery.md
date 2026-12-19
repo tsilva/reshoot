@@ -238,10 +238,11 @@ GitHub Actions uses the shared Next.js release workflow. The staging job prepare
 its tools while Production configuration synchronizes. It waits for the matching
 sync before reading public values or building. The build prepares responsive
 WebP sizes for the sample carousel and preserves the opening AVIF variants.
-Only the approved gallery images under `public/assets/samples/display/`,
+The approved gallery images under `public/assets/samples/display/`,
 `example-uploads/` and `responsive/` move to `assets-reshoot.tsilva.eu` with
 a digest manifest. The CDN is public even though the app requires Vercel SSO.
-All JS, CSS, fonts, source photographs and other files remain protected.
+Release-bound Next.js scripts, stylesheets and fonts share this public asset domain.
+Source photographs and other files remain protected.
 Old gallery paths redirect after authentication with a temporary, non-cacheable
 response. Keep customer media on the separate private storage path.
 
@@ -257,13 +258,13 @@ reuse prior evidence only for unchanged, verified objects.
 Keep the root private and uncacheable. Middleware chooses the anonymous
 `/public-home.html` artifact or signed-in studio for each request. There is
 no homepage purge. Require the exact production alias and uncached Vercel SSO
-responses on the root, signed-out artifact and browser dependencies. Keep the
+responses on the root, signed-out artifact and corresponding same-origin paths. Keep the
 separate protected Lighthouse audit enabled. Verify the release marker and
 asset responses in an authorized browser session after promotion.
 
 The protected application sends `Cloudflare-CDN-Cache-Control: no-store` and
 `CDN-Cache-Control: no-store` for every path, including Next.js static files.
-Only the separate gallery hostname is eligible for shared caching. After
+Only the separate asset hostname is eligible for shared caching. After
 promotion, require an uncached SSO redirect for each protected path on both
 hosts. A Cloudflare challenge on the canonical hostname can trigger an
 independent hosted check of that URL. Missing, stale, cached or public
@@ -273,14 +274,14 @@ the gallery checks or SSO verification.
 ### Check protected bundles after an authenticated visit
 
 Open the signed-out artifact in a browser authorized by Vercel. Confirm that
-the scripts, stylesheets and fonts use the application origin and the current
-release identifier. Request those exact URLs again without cookies or a
-protection bypass, on both the canonical host and the production alias. Disable
+the scripts, stylesheets and fonts use the public R2 origin and immutable paths.
+Check the corresponding /_next/static/ paths on the canonical application host
+and production alias without cookies or a protection bypass. Disable
 redirect following. Require a 302 to Vercel SSO with `no-store` and no cache
 hit. Vercel can consume `?dpl=` when constructing its return URL. The HTTPS
 origin and path must still match, and any retained query must match exactly.
 
-An anonymous 200 after a warm visit is a protection failure. Stop the rollout,
+An anonymous 200 on the application hostname after a warm visit is a protection failure. Stop the rollout,
 restore the application's no-store policy and invalidate only the affected
 application hostname with authorization. Repeat the warm visit and anonymous
 checks. Keep the separately hosted public gallery cached.
@@ -292,3 +293,15 @@ files. The manifest is always read, even when every image is reused. A full
 check reads every image again. For both modes, check the protected URL step
 inside the promotion job on the same attempt. An alias update alone does
 not prove that anonymous visitors still receive the sign-in redirect.
+
+## Public assets behind a protected application
+
+Keep Vercel Authentication enabled on all deployments. The shared release
+workflow publishes the following files to `assets-reshoot.tsilva.eu`
+using immutable release URLs. Approved samples and Next.js browser chunks, styles and fonts are public.
+Keep the public samples bucket separate from customer media.
+
+Require matching asset hashes, CORS and cache headers before promotion.
+After deployment or rollback, verify signed-in rendering and CDN cache hits.
+Signed-out visits to the app must still redirect to Vercel SSO with
+`no-store` and no shared cache hit. Retain prior assets for rollback.
