@@ -10,7 +10,7 @@ import { STRIPE_TEST_APPLICATION, STRIPE_TEST_SESSION_PATTERN, stripeTestReceipt
 export function stripeClient() {
   const { key } = requireStripeTestConfiguration();
   return new Stripe(key, {
-    // The newest SDK eligible under the seven-day package hold predates this API revision.
+    // The pinned SDK predates this API revision.
     apiVersion: "2026-10-28.endive" as Stripe.LatestApiVersion,
     timeout: 10_000, maxNetworkRetries: 1,
     appInfo: { name: "Reshoot", version: "stripe-test-v1" },
