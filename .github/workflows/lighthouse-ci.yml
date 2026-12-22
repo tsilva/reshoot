@@ -25,7 +25,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: tsilva/.github/.github/workflows/protected-lighthouse-ci.yml@72dab04a0d88bcb607f51176600df5c2ca3ecf26
+    uses: tsilva/.github/.github/workflows/protected-lighthouse-ci.yml@e7832a2bc5ea79017e7bd51fa776a5fdfdc9ac7b
     with:
       use-vercel-production-alias: true
       sample-timings: true
