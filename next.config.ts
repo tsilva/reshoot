@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
     deploymentId: process.env.VERCEL_DEPLOYMENT_ID,
     env: { RESHOOT_SAMPLE_DIGESTS: readFileSync(".sample-digests.json", "utf8") },
   } : {}),
+  // Prebuilt functions receive the release ID at build time.
+  experimental: { runtimeServerDeploymentId: false },
   productionBrowserSourceMaps: handoffSourceMaps,
   ...(handoffSourceMaps ? { turbopack: { debugIds: true } } : {}),
   poweredByHeader: false,

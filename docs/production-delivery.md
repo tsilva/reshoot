@@ -305,3 +305,14 @@ Require matching asset hashes, CORS and cache headers before promotion.
 After deployment or rollback, verify signed-in rendering and CDN cache hits.
 Signed-out visits to the app must still redirect to Vercel SSO with
 `no-store` and no shared cache hit. Retain prior assets for rollback.
+
+## Function packaging
+
+Read shot angles from `lib/generation/orientation.ts` when only project metadata
+is needed. Importing the turntable renderer also loads Sharp and its native
+image libraries. Keep rendering in image processing and download handlers.
+
+After Next.js compiles, `pnpm build` checks the server traces for the homepage
+and project pages, uploads, downloads and the generation workflow. It also
+checks that the prebuilt server can start without a runtime deployment ID.
+For R2 delivery, the embedded ID must match the delivery job's release ID.

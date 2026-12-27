@@ -1,8 +1,9 @@
 import "server-only";
 
 import sharp from "sharp";
+import { turntableAngles } from "./orientation";
 
-export const turntableAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+export { turntableAngles };
 
 const SIZE = 1024;
 const HEIGHT = 820;

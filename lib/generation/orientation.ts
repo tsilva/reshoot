@@ -6,6 +6,8 @@ export type GenerationShot = {
   prompt?: string | null;
 };
 
+export const turntableAngles = [0, 45, 90, 135, 180, 225, 270, 315];
+
 const presetAzimuths = new Map([
   ["front", 0], ["front-three-quarter", 45], ["right-profile", 90],
   ["back-right-three-quarter", 135], ["back", 180],

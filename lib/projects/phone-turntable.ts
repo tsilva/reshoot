@@ -3,8 +3,7 @@ import "server-only";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { generationBatches, generationJobs, generationOutputs, generationQuotes, shots } from "@/lib/db/schema";
-import { turntableAngles } from "@/lib/generation/phone-turntable";
-import { shotOrientation } from "@/lib/generation/request";
+import { shotOrientation, turntableAngles } from "@/lib/generation/orientation";
 
 export async function getPhoneTurntable(userId: string, projectId: string) {
   const rows = await db.select({
