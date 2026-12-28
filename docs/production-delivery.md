@@ -316,3 +316,11 @@ After Next.js compiles, `pnpm build` checks the server traces for the homepage
 and project pages, uploads, downloads and the generation workflow. It also
 checks that the prebuilt server can start without a runtime deployment ID.
 For R2 delivery, the embedded ID must match the delivery job's release ID.
+
+## Brand artwork
+
+Keep the original brand PNGs in `image-assets/sources/` and their SHA-256 hashes in
+`image-assets/provenance.json`. Verify those hashes before regenerating exports.
+Keep only the browser exports and supporting metadata in `public/brand/`.
+After deployment, check that Vercel Resources lists the generated icons and
+social image and contains no PNGs under `/brand/sources/`.
